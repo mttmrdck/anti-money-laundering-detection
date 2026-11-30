@@ -1,0 +1,6 @@
+feature,evaluated,correct,incorrect,agreement_rate (%)
+memo_category,20,11,9,55.0
+memo_vagueness,20,9,11,45.0
+occupation_risk,20,15,5,75.0
+kyc_risk_tone,20,14,6,70.0
+customer_segment,18,18,0,100.0
