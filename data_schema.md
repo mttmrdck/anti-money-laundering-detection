@@ -45,15 +45,52 @@ These columns are produced from the text columns and saved to `data/processed/`.
 
 | Feature | Source | Type | Description | Expected values |
 |---|---|---|---|---|
-| `memo_category` | `transaction_memo` | categorical | Stated purpose of the transaction | `salary`, `bills`, `family_support`, `business_payment`, `loan`, `investment`, `gift`, `unclear` |
-| `memo_vagueness` | `transaction_memo` | ordinal int | How vague or evasive the memo is | 0 = specific, 1 = somewhat vague, 2 = very vague |
+| `memo_category` | `transaction_memo` | categorical | Stated purpose of the transaction | 13 categories plus `blank` and `other` (see below) |
+| `memo_vagueness` | `transaction_memo` | ordinal int | How vague or generic the memo is. Divide by 2 if a 0-1 scale is ever needed | 0 = specific, 1 = partly clear, 2 = vague/generic |
 | `occupation_risk` | `occupation`, `kyc_note` | ordinal | AML risk associated with the occupation (cash-intensive or hard-to-verify income scores higher) | `low`, `medium`, `high` |
 | `kyc_risk_tone` | `kyc_note` | ordinal | Level of concern expressed in the officer's note | `neutral`, `cautious`, `concerning` |
-| `customer_segment` | `kyc_note`, `occupation` | categorical | Customer type inferred from the text | `student`, `salaried`, `self_employed`, `business`, `retiree`, `high_net_worth` |
+| `customer_segment` | `occupation`, `declared_monthly_income`, `kyc_note` | categorical | Account-level LLM label (one per `account_id`, not per transaction) | `retail`, `sme_business`, `student`, `high_net_worth`, `retiree_homemaker`, `unknown` |
+
+### `memo_category` values
+
+| category | examples |
+|---|---|
+| `salary_income` | salary, gaji, payroll, bonus, director fee, Salary SG, Upwork payment |
+| `family_support` | duit dari mak, from abang, pocket money, allowance, for parents, kiriman keluarga |
+| `gift_donation` | angpau, raya money, wedding gift, birthday gift, charity donation |
+| `personal_spending` | makan, groceries, lunch money, parking, gym fee, concert ticket, netflix share, split bill dinner, renovation |
+| `bills_utilities` | TNB bill, Air Selangor, Unifi, phone bill, Astro, cukai pintu, insurance, rent, sewa rumah |
+| `education` | tuition adik, kids school fee, nursery fee, university fees, course fee |
+| `loan_repayment` | bayar hutang, car loan, car instalment, PTPTN, housing loan settlement, loan |
+| `business_trade` | INV/PO payments, supplier, stock, staff salary, SST, sales, daily sales, takings, COD, order, export/import |
+| `investment_wealth` | dividend, unit trust, rental income, EPF withdrawal, property sale proceeds, inheritance, lawyer fee |
+| `refund_reimbursement` | refund shopee, refund deposit, return money, insurance claim |
+| `cash_ewallet` | cash deposit, withdraw, TNG reload, ShopeePay topup, Boost reload |
+| `crypto_virtual_asset` | crypto topup, USDT |
+| `vague_unclear` | payment, transfer, ok, -, tq, misc, for project, help friend, consultancy fee, profit share, capital injection |
+
+Special values:
+
+- `blank`: the memo is empty. Set directly in code, no LLM call.
+- `other`: fallback only. The LLM must never invent new category names.
+
+### `customer_segment` notes
+
+Clustering is optional extra analysis in EDA and is not part of this feature.
+
+### Implementation tips
+
+- Classify unique values, not every row: normalise memos (remove digits and month names, lowercase), which gives about 238 unique patterns. Classify each once, then map back to all 5,000 rows. `kyc_note` has 29 unique values and `occupation` has 34.
+- The LLM only receives text columns, never `is_suspicious` or `typology`.
 
 ## Rules
 
 1. **Split by account, not by row.** Use `GroupShuffleSplit` with `groups=account_id`, an 80/20 split and `random_state=42`, so that no account appears in both train and test.
-2. **The LLM never sees the label.** It receives the text columns only (`transaction_memo`, `kyc_note`, and `occupation` where needed), never `is_suspicious` or anything derived from it.
+2. **The LLM never sees the label.** The LLM only receives these inputs: `transaction_memo`, `kyc_note`, `occupation`, and (for `customer_segment` only) `declared_monthly_income`. It never receives `is_suspicious` or `typology`.
 3. **Label noise in the text.** About 30% of suspicious rows get normal-looking memos, so the text features help but cannot identify the label on their own.
 4. **Metrics.** The main metrics are Recall, Precision, F1, PR-AUC and ROC-AUC. Accuracy is not a main metric because only about 4% of rows are positive.
+
+## Schema changelog
+
+2026-12-01 - Expanded `memo_category` from 8 to 13 categories + `blank`/`other` (everyday spending like groceries and concert tickets had no category); confirmed `memo_vagueness` as 0/1/2 and `customer_segment` as LLM-only categorical. The GitHub `data_schema.md` is the single source of truth; the planning PDF is superseded where they differ.
+Updated LLM-input rule to include `declared_monthly_income` for `customer_segment`.
