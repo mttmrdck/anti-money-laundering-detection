@@ -86,10 +86,11 @@ Clustering is optional extra analysis in EDA and is not part of this feature.
 ## Rules
 
 1. **Split by account, not by row.** Use `GroupShuffleSplit` with `groups=account_id`, an 80/20 split and `random_state=42`, so that no account appears in both train and test.
-2. **The LLM never sees the label.** It receives the text columns only (`transaction_memo`, `kyc_note`, and `occupation` where needed), never `is_suspicious` or anything derived from it.
+2. **The LLM never sees the label.** The LLM only receives these inputs: `transaction_memo`, `kyc_note`, `occupation`, and (for `customer_segment` only) `declared_monthly_income`. It never receives `is_suspicious` or `typology`.
 3. **Label noise in the text.** About 30% of suspicious rows get normal-looking memos, so the text features help but cannot identify the label on their own.
 4. **Metrics.** The main metrics are Recall, Precision, F1, PR-AUC and ROC-AUC. Accuracy is not a main metric because only about 4% of rows are positive.
 
 ## Schema changelog
 
 2026-12-01 - Expanded `memo_category` from 8 to 13 categories + `blank`/`other` (everyday spending like groceries and concert tickets had no category); confirmed `memo_vagueness` as 0/1/2 and `customer_segment` as LLM-only categorical. The GitHub `data_schema.md` is the single source of truth; the planning PDF is superseded where they differ.
+Updated LLM-input rule to include `declared_monthly_income` for `customer_segment`.
