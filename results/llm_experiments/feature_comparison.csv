@@ -1,6 +1,0 @@
-feature,V1 Agreement (%),V2 Agreement (%),V3 Agreement (%),Best Version,Best Agreement (%)
-memo_category,50.0,55.0,65.0,V3,65.0
-memo_vagueness,30.0,45.0,70.0,V3,70.0
-occupation_risk,80.0,75.0,70.0,V1,80.0
-kyc_risk_tone,65.0,70.0,100.0,V3,100.0
-customer_segment,77.78,100.0,88.89,V2,100.0
