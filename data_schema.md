@@ -26,7 +26,7 @@ This document defines the dataset to be simulated for the project. The generator
 | `unique_recipients_7d` | int | Distinct recipients this account sent money to in the previous 7 days | 0 to 40; typically 0 to 5 |
 | `avg_amount_30d` | float | Account's average transaction amount over the previous 30 days (MYR) | 1.00 to 100,000.00 |
 | `occupation` | categorical | Declared occupation of the account holder | `student`, `teacher`, `engineer`, `civil_servant`, `retail_worker`, `business_owner`, `freelancer`, `doctor`, `retiree`, `unemployed`, `money_changer`, `trader` |
-| `declared_monthly_income` | float | Monthly income declared at onboarding (MYR) | 0.00 to 50,000.00 |
+| `declared_monthly_income` | float | Monthly income declared at onboarding (MYR) | RM0 - 150,000 per month (actual max in data: RM135,400). Values above RM50,000 belong to the high-net-worth segment (Company Director, Property Investor, Medical Specialist) and are intentional, not errors. Do not cap or remove them; apply a log transform for Logistic Regression and MLP. A few accounts have missing income on purpose. |
 | `transaction_memo` | text | Free-text reference entered by the customer | Short text, about 2 to 15 words, e.g. "rent for March" |
 | `kyc_note` | text | Bank officer's free-text note from customer due diligence | 1 to 3 sentences on source of funds, behaviour and documents |
 | `is_suspicious` | int (binary) | Target label | 0 = normal, 1 = suspicious; about 4% positive |
@@ -94,3 +94,5 @@ Clustering is optional extra analysis in EDA and is not part of this feature.
 
 2026-12-01 - Expanded `memo_category` from 8 to 13 categories + `blank`/`other` (everyday spending like groceries and concert tickets had no category); confirmed `memo_vagueness` as 0/1/2 and `customer_segment` as LLM-only categorical. The GitHub `data_schema.md` is the single source of truth; the planning PDF is superseded where they differ.
 Updated LLM-input rule to include `declared_monthly_income` for `customer_segment`.
+
+2026-12-02 - Corrected `declared_monthly_income` range from max RM50,000 to RM0-150,000 to match the generated data (high-net-worth segment). Values kept, not capped.
