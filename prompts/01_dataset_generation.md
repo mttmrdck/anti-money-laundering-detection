@@ -32,3 +32,7 @@ The synthetic AML dataset was generated with help from Claude (GenAI). Claude he
 
 - `typology_key.csv` records which typology produced each row. It is for analysis only and must never be used as a model feature.
 - No API keys or personal data were used; all data is synthetic.
+
+## Changelog
+
+- 2026-12-02: replaced Python hash() with zlib.crc32 for employer IDs so the generator is fully reproducible; only counterparty_id changed.
