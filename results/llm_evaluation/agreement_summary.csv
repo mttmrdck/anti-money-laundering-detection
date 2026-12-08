@@ -1,0 +1,6 @@
+feature,samples,matches,mismatches,agreement_percentage
+memo_category,20,18,2,90.0
+memo_vagueness,20,15,5,75.0
+occupation_risk,20,16,4,80.0
+kyc_risk_tone,20,19,1,95.0
+customer_segment,20,18,2,90.0

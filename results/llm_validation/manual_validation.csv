@@ -1,0 +1,51 @@
+validation_id,transaction_memo,memo_normalised,occupation,kyc_note,declared_monthly_income,expected_memo_category,expected_memo_vagueness,expected_occupation_risk,expected_kyc_risk_tone,expected_customer_segment,memo_category,memo_vagueness,occupation_risk,kyc_risk_tone,customer_segment
+1,deal,deal,Contractor,Some overseas transfers for children's education; supporting letters provided.,12090.0,vague_unclear,2,medium,neutral,retail,vague_unclear,2,medium,neutral,retail
+2,for parents,for parents,Accountant,"Account used mainly for salary, bills and family transfers. Low risk.",9720.0,family_support,0,low,neutral,retail,family_support,0,low,neutral,retail
+3,tq,tq,Medical Specialist,Periodic review completed. No change in risk profile.,36930.0,vague_unclear,2,low,neutral,retail,vague_unclear,2,low,neutral,retail
+4,gym fee,gym fee,Accountant,Some overseas transfers for children's education; supporting letters provided.,7200.0,personal_spending,0,low,neutral,retail,personal_spending,0,low,neutral,retail
+5,Unifi bill,unifi bill,Contractor,SME customer with steady supplier and customer payments; financials submitted on time.,34480.0,bills_utilities,0,medium,neutral,sme_business,bills_utilities,0,medium,neutral,sme_business
+6,e-wallet topup,e-wallet topup,Accountant,"Account used mainly for salary, bills and family transfers. Low risk.",8910.0,cash_ewallet,0,low,neutral,retail,cash_ewallet,0,low,neutral,retail
+7,Salary credit Mar,salary credit,Software Developer,"Account used mainly for salary, bills and family transfers. Low risk.",9020.0,salary_income,0,low,neutral,retail,salary_income,0,low,neutral,retail
+8,Boost reload,boost reload,Software Developer,Customer updated address and phone number; supporting documents verified.,13310.0,cash_ewallet,0,low,neutral,retail,cash_ewallet,2,medium,neutral,retail
+9,Maxis bill,maxis bill,Lecturer,"Account used mainly for salary, bills and family transfers. Low risk.",7960.0,bills_utilities,0,low,neutral,retail,bills_utilities,0,low,neutral,retail
+10,cukai pintu,cukai pintu,Retail Shop Owner,Business registered with SSM; turnover broadly consistent with bank statements provided.,17750.0,bills_utilities,0,medium,neutral,sme_business,bills_utilities,2,high,neutral,sme_business
+11,PAYROLL JAN,payroll,Nurse,Recent increase in activity explained by side business; monitoring as routine.,6130.0,salary_income,0,low,neutral,retail,salary_income,0,medium,neutral,retail
+12,payment,payment,Sales Executive,Funds received are moved out quickly; customer said it is 'for a friend's business'.,4880.0,vague_unclear,2,low,concerning,retail,vague_unclear,2,high,concerning,retail
+13,Sales Jun,sales,Jewellery Shop Owner,Business registered with SSM; turnover broadly consistent with bank statements provided.,16940.0,business_trade,0,high,neutral,sme_business,business_trade,0,high,neutral,sme_business
+14,takings Jun,takings,Doctor,Periodic review completed. No change in risk profile.,23180.0,business_trade,0,low,neutral,retail,personal_spending,0,low,neutral,retail
+15,SALARY Apr,salary,Clerk,Frequent cash deposits not consistent with stated occupation; follow-up recommended.,3630.0,salary_income,0,low,concerning,retail,salary_income,0,high,concerning,unknown
+16,pocket money,pocket money,Teacher,Customer updated address and phone number; supporting documents verified.,4560.0,family_support,0,low,neutral,retail,personal_spending,2,low,neutral,retail
+17,capital injection,capital injection,Money Changer,Business registered with SSM; turnover broadly consistent with bank statements provided.,30300.0,vague_unclear,1,high,neutral,sme_business,vague_unclear,2,high,neutral,sme_business
+18,,,Lecturer,Customer updated address and phone number; supporting documents verified.,9080.0,blank,2,low,neutral,retail,blank,2,low,neutral,retail
+19,cash,cash,Doctor,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",10400.0,cash_ewallet,1,low,neutral,retail,cash_ewallet,0,low,neutral,retail
+20,Air Selangor,air selangor,Sales Executive,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",3730.0,bills_utilities,0,low,neutral,retail,vague_unclear,2,low,neutral,retail
+21,e-wallet topup,e-wallet topup,Student,Student account opened with university offer letter; parents provide monthly support.,260.0,cash_ewallet,0,low,neutral,student,cash_ewallet,0,low,neutral,student
+22,share grab,share grab,Homemaker,"Customer is a regular walk-in, friendly and cooperative during periodic review.",,personal_spending,0,low,neutral,retiree_homemaker,vague_unclear,2,low,neutral,retiree_homemaker
+23,withdraw,withdraw,Driver (e-hailing),Joint relationship with spouse; usage mostly household expenses.,2720.0,cash_ewallet,0,medium,neutral,retail,cash_ewallet,0,medium,neutral,retail
+24,insurance,insurance,Teacher,"Online-only customer, eKYC passed, low and regular activity.",5210.0,bills_utilities,0,low,neutral,retail,bills_utilities,2,low,neutral,retail
+25,Supply payment Jan,supply payment,Contractor,Overseas transfers to unfamiliar counterparties; customer described them as 'investment'.,19800.0,business_trade,0,medium,cautious,retail,business_trade,1,medium,concerning,unknown
+26,refund shopee,refund shopee,Driver (e-hailing),"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",2380.0,refund_reimbursement,0,medium,neutral,retail,refund_reimbursement,0,medium,neutral,retail
+27,family support,family support,Student,Student account opened with university offer letter; parents provide monthly support.,580.0,family_support,0,low,neutral,student,family_support,0,low,neutral,student
+28,pocket money,pocket money,Accountant,Customer updated address and phone number; supporting documents verified.,5050.0,family_support,0,low,neutral,retail,personal_spending,2,low,neutral,retail
+29,investment return,investment return,Jewellery Shop Owner,"Customer is a regular walk-in, friendly and cooperative during periodic review.",16940.0,investment_wealth,0,high,neutral,sme_business,investment_wealth,0,high,neutral,sme_business
+30,car loan,car loan,Sales Executive,Funds received are moved out quickly; customer said it is 'for a friend's business'.,4880.0,loan_repayment,0,low,concerning,retail,loan_repayment,0,high,concerning,retail
+31,for boss,for boss,Police Officer,Customer verified in branch with MyKad and payslip. No adverse findings.,,vague_unclear,2,low,neutral,retail,vague_unclear,1,low,neutral,unknown
+32,loan,loan,Lecturer,"Account used mainly for salary, bills and family transfers. Low risk.",7360.0,loan_repayment,0,low,neutral,retail,loan_repayment,0,low,neutral,retail
+33,deposit,deposit,Trader (Import/Export),SME customer with steady supplier and customer payments; financials submitted on time.,47570.0,vague_unclear,1,medium,neutral,sme_business,cash_ewallet,0,medium,neutral,sme_business
+34,Raw material 75905,raw material,Contractor,Business registered with SSM; turnover broadly consistent with bank statements provided.,30240.0,business_trade,0,medium,neutral,sme_business,investment_wealth,2,medium,neutral,sme_business
+35,,,Doctor,Customer verified in branch with MyKad and payslip. No adverse findings.,13780.0,blank,2,low,neutral,retail,blank,2,low,neutral,retail
+36,birthday gift,birthday gift,Graphic Designer,Joint relationship with spouse; usage mostly household expenses.,4390.0,gift_donation,0,medium,neutral,retail,gift_donation,0,low,neutral,retail
+37,Grab wallet,grab wallet,Police Officer,Periodic review completed. No change in risk profile.,4360.0,cash_ewallet,0,low,neutral,retail,vague_unclear,2,low,neutral,retail
+38,deal,deal,Teacher,Joint relationship with spouse; usage mostly household expenses.,3680.0,vague_unclear,2,low,neutral,retail,vague_unclear,2,low,neutral,retail
+39,wedding gift,wedding gift,Bank Officer,Customer verified in branch with MyKad and payslip. No adverse findings.,8040.0,gift_donation,0,low,neutral,retail,gift_donation,0,low,neutral,retail
+40,misc,misc,Accountant,"Account used mainly for salary, bills and family transfers. Low risk.",6120.0,vague_unclear,2,low,neutral,retail,vague_unclear,2,low,neutral,retail
+41,wifi bill,wifi bill,Doctor,Customer updated address and phone number; supporting documents verified.,23200.0,bills_utilities,0,low,neutral,retail,bills_utilities,2,low,neutral,retail
+42,PAYROLL FEB,payroll,Police Officer,Periodic review completed. No change in risk profile.,5180.0,salary_income,0,low,neutral,retail,salary_income,0,low,neutral,retail
+43,your share of trip,your share of trip,Teacher,Customer updated address and phone number; supporting documents verified.,6450.0,personal_spending,0,low,neutral,retail,vague_unclear,2,low,neutral,retail
+44,Salary credit Apr,salary credit,Retiree,"Retired customer, pension and dividends credited. Simple usage pattern.",3490.0,salary_income,0,low,neutral,retiree_homemaker,salary_income,0,low,neutral,retiree_homemaker
+45,daily sales,daily sales,Police Officer,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",3420.0,business_trade,0,low,neutral,retail,business_trade,0,low,neutral,retail
+46,payment,payment,Part-time Worker,Documents complete. Employment letter on file. Activity in line with income.,1920.0,vague_unclear,2,medium,neutral,retail,vague_unclear,2,medium,neutral,retail
+47,refund deposit,refund deposit,Police Officer,Customer updated address and phone number; supporting documents verified.,4960.0,refund_reimbursement,0,low,neutral,retail,refund_reimbursement,0,low,neutral,retail
+48,TNG reload,tng reload,Civil Servant,Documents complete. Employment letter on file. Activity in line with income.,6530.0,cash_ewallet,0,low,neutral,retail,cash_ewallet,0,low,neutral,retail
+49,Gaji Jun,gaji,Graphic Designer,"Account used mainly for salary, bills and family transfers. Low risk.",4280.0,salary_income,0,medium,neutral,retail,salary_income,0,medium,neutral,retail
+50,Charity donation,charity donation,Medical Specialist,Customer verified in branch with MyKad and payslip. No adverse findings.,77890.0,gift_donation,0,low,neutral,retail,gift_donation,0,low,neutral,high_net_worth
