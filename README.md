@@ -35,8 +35,13 @@ Column definitions, planted patterns and noise levels are in the [data card](doc
 ├── data/
 │   ├── raw/            # Simulated dataset (CSV, committed to git)
 │   └── processed/      # Cleaned data and LLM-enriched features
+│       └── features_llm.csv
+├── docs/               # Dataset and implementation documentation
+│   ├── WIE3007_AML_Dataset_DataCard.pdf
+│   └── llm_feature_engineering.md  
 ├── notebooks/
 │   └── WIE3007_AML_Project.ipynb   # Main project notebook
+│   └── LLM_Features.ipynb          # LLM feature engineering
 ├── src/
 │   ├── generate_data.py    # Dataset simulation
 │   ├── llm_features.py     # LLM feature extraction from memos and KYC notes
@@ -78,11 +83,13 @@ Column definitions, planted patterns and noise levels are in the [data card](doc
    pip install -r requirements.txt
    ```
 
-5. Copy `.env.example` to `.env` and add your API key. Never commit `.env`.
+5. If using an external API-based component, copy `.env.example` to `.env` and configure the required API key. Never commit `.env`.
 
    ```bash
    cp .env.example .env
    ```
+
+   The local LLM feature extraction pipeline uses Ollama and does not require an external API key. This step is optional for local feature extraction and downstream model training using the existing feature dataset.
 
 ## Running the notebook
 
@@ -98,3 +105,89 @@ Then choose **Kernel > Restart & Run All**. The notebook should run from top to 
 
 - [data_schema.md](data_schema.md): the dataset definition and modelling rules
 - [CONTRIBUTING.md](CONTRIBUTING.md): branching, pull requests and commit rules
+
+## LLM Feature Extraction
+
+The LLM feature extraction component uses Qwen2.5 1.5B through Ollama to generate five structured features from transaction memos and customer profiles.
+
+The model runs locally using few-shot prompting, structured JSON output and persistent caching.
+
+### Generated Features
+
+| Feature | Description |
+|---|---|
+| `memo_category` | Transaction purpose classification |
+| `memo_vagueness` | Ordinal score representing the clarity of a transaction memo |
+| `occupation_risk` | Project-specific occupational risk classification |
+| `kyc_risk_tone` | Level of concern expressed in the KYC note |
+| `customer_segment` | Account-level customer segmentation |
+
+### Extraction Pipelines
+
+| Pipeline | Input | Output |
+|---|---|---|
+| A — Transaction memo | Normalised transaction memo | Memo category and vagueness |
+| B — Customer risk | Occupation and KYC note | Occupation risk and initial KYC tone |
+| B2 — Independent KYC tone | KYC note only | Final KYC risk tone |
+| C — Customer segmentation | Occupation, KYC note and declared monthly income | Customer segment |
+
+Pipeline B2 replaces the initial KYC tone predictions from Pipeline B to ensure consistent classifications across identical KYC notes.
+
+Duplicate input combinations are classified only once per pipeline. This reduces the number of unique LLM classifications to 1,284, representing a theoretical reduction of 93.58% compared with a naive four-pipeline transaction-level implementation.
+
+The target variable and typology information are excluded from all LLM requests to prevent target leakage.
+
+### Generated Dataset
+
+`data/processed/features_llm.csv`
+
+The generated dataset contains 5,000 rows and six columns, consisting of the transaction identifier and five extracted features.
+
+The dataset can be merged with the raw transaction dataset using `transaction_id`.
+
+### Regenerating the Features
+
+1. Install the Python dependencies using `pip install -r requirements.txt`.
+2. Install and start Ollama.
+3. Download the required model:
+
+   ```bash
+   ollama pull qwen2.5:1.5b
+   ```
+
+4. Open `notebooks/LLM_Features.ipynb`.
+5. Restart the notebook kernel and execute the notebook from top to bottom.
+
+Persistent caching is implemented in `src/llm_features.py` to support resumable extraction and avoid repeated LLM requests.
+
+The cache is stored locally under `data/cache/` and is excluded from version control.
+
+Ollama and an external API key are not required for downstream model training when using the existing extracted feature CSV.
+
+### Validation
+
+The final extraction pipeline achieved an overall agreement rate of **85.2%** across 250 AI-assisted reference classifications from 50 transaction records.
+
+| Feature | Agreement |
+|---|---:|
+| Memo category | 82% |
+| Memo vagueness | 68% |
+| Occupation risk | 86% |
+| KYC risk tone | 98% |
+| Customer segment | 92% |
+| **Overall** | **85.2%** |
+
+Following the introduction of independent KYC tone classification, all 29 unique KYC notes received consistent tone classifications.
+
+KYC tone agreement increased from 92% to 98%, while overall agreement increased from 84% to 85.2% on the same validation sample.
+
+These results represent feature classification agreement rather than suspicious transaction detection performance.
+
+The contribution of LLM-generated features to downstream model performance will be investigated through a Random Forest ablation study.
+
+### Further Documentation
+
+- [LLM Feature Engineering](docs/llm_feature_engineering.md): Detailed methodology, optimisation, validation results and limitations.
+- [Prompt and AI Usage Log](prompts/02_llm_feature_extraction.md): Production prompt references, prompt development history and AI assistance disclosure.
+- [LLM Feature Extraction Notebook](notebooks/LLM_Features.ipynb): Complete feature engineering workflow.
+- [LLM Feature Extraction Module](src/llm_features.py): Reusable extraction functions, caching and structured output validation.
