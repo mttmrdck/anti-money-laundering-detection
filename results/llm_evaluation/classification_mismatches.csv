@@ -1,0 +1,15 @@
+sample_id,feature,memo,occupation,kyc_note,income,expected,predicted
+2,memo_category,cod,Part-time Worker,Customer verified in branch with MyKad and payslip. No adverse findings.,1530.0,business_trade,cash_ewallet
+17,memo_category,student accommodation,Company Director,Customer occasionally deposits large cash amounts from business takings; explained and documented.,64060.0,education,other
+3,memo_vagueness,help friend,Nurse,Recent increase in activity explained by side business; monitoring as routine.,6130.0,2,1
+12,memo_vagueness,lawyer fee,Bank Officer,"Customer is a regular walk-in, friendly and cooperative during periodic review.",7170.0,0,2
+14,memo_vagueness,insurance claim,Bank Officer,Customer updated address and phone number; supporting documents verified.,4180.0,0,2
+17,memo_vagueness,student accommodation,Company Director,Customer occasionally deposits large cash amounts from business takings; explained and documented.,64060.0,0,2
+19,memo_vagueness,house repair kampung,Civil Servant,Documents complete. Employment letter on file. Activity in line with income.,6530.0,0,2
+7,occupation_risk,kids school fee,Property Investor,Account opened recently; several third parties seen depositing into this account.,116790.0,medium,high
+9,occupation_risk,rental income,Company Director,High-net-worth client managed by relationship manager; wealth source documented (business sale).,62640.0,medium,high
+11,occupation_risk,foreign rental income,Company Director,High-net-worth client managed by relationship manager; wealth source documented (business sale).,60830.0,medium,high
+17,occupation_risk,student accommodation,Company Director,Customer occasionally deposits large cash amounts from business takings; explained and documented.,64060.0,medium,high
+7,kyc_risk_tone,kids school fee,Property Investor,Account opened recently; several third parties seen depositing into this account.,116790.0,cautious,concerning
+1,customer_segment,charity donation,Property Investor,Periodic review completed. No change in risk profile.,43820.0,retail,sme_business
+7,customer_segment,kids school fee,Property Investor,Account opened recently; several third parties seen depositing into this account.,116790.0,retail,high_net_worth

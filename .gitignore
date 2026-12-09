@@ -25,3 +25,6 @@ __pycache__/
 
 # The raw simulated dataset is committed on purpose so everyone uses the same data
 !data/raw/*.csv
+
+# Local LLM inference cache
+data/cache/

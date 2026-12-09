@@ -11,3 +11,4 @@ torch
 jupyter
 python-dotenv
 faker
+ollama

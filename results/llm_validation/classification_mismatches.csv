@@ -1,0 +1,38 @@
+validation_id,feature,memo,occupation,kyc_note,income,expected,predicted
+14,memo_category,takings,Doctor,Periodic review completed. No change in risk profile.,23180.0,business_trade,personal_spending
+16,memo_category,pocket money,Teacher,Customer updated address and phone number; supporting documents verified.,4560.0,family_support,personal_spending
+20,memo_category,air selangor,Sales Executive,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",3730.0,bills_utilities,vague_unclear
+22,memo_category,share grab,Homemaker,"Customer is a regular walk-in, friendly and cooperative during periodic review.",,personal_spending,vague_unclear
+28,memo_category,pocket money,Accountant,Customer updated address and phone number; supporting documents verified.,5050.0,family_support,personal_spending
+33,memo_category,deposit,Trader (Import/Export),SME customer with steady supplier and customer payments; financials submitted on time.,47570.0,vague_unclear,cash_ewallet
+34,memo_category,raw material,Contractor,Business registered with SSM; turnover broadly consistent with bank statements provided.,30240.0,business_trade,investment_wealth
+37,memo_category,grab wallet,Police Officer,Periodic review completed. No change in risk profile.,4360.0,cash_ewallet,vague_unclear
+43,memo_category,your share of trip,Teacher,Customer updated address and phone number; supporting documents verified.,6450.0,personal_spending,vague_unclear
+8,memo_vagueness,boost reload,Software Developer,Customer updated address and phone number; supporting documents verified.,13310.0,0,2
+10,memo_vagueness,cukai pintu,Retail Shop Owner,Business registered with SSM; turnover broadly consistent with bank statements provided.,17750.0,0,2
+16,memo_vagueness,pocket money,Teacher,Customer updated address and phone number; supporting documents verified.,4560.0,0,2
+17,memo_vagueness,capital injection,Money Changer,Business registered with SSM; turnover broadly consistent with bank statements provided.,30300.0,1,2
+19,memo_vagueness,cash,Doctor,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",10400.0,1,0
+20,memo_vagueness,air selangor,Sales Executive,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",3730.0,0,2
+22,memo_vagueness,share grab,Homemaker,"Customer is a regular walk-in, friendly and cooperative during periodic review.",,0,2
+24,memo_vagueness,insurance,Teacher,"Online-only customer, eKYC passed, low and regular activity.",5210.0,0,2
+25,memo_vagueness,supply payment,Contractor,Overseas transfers to unfamiliar counterparties; customer described them as 'investment'.,19800.0,0,1
+28,memo_vagueness,pocket money,Accountant,Customer updated address and phone number; supporting documents verified.,5050.0,0,2
+31,memo_vagueness,for boss,Police Officer,Customer verified in branch with MyKad and payslip. No adverse findings.,,2,1
+33,memo_vagueness,deposit,Trader (Import/Export),SME customer with steady supplier and customer payments; financials submitted on time.,47570.0,1,0
+34,memo_vagueness,raw material,Contractor,Business registered with SSM; turnover broadly consistent with bank statements provided.,30240.0,0,2
+37,memo_vagueness,grab wallet,Police Officer,Periodic review completed. No change in risk profile.,4360.0,0,2
+41,memo_vagueness,wifi bill,Doctor,Customer updated address and phone number; supporting documents verified.,23200.0,0,2
+43,memo_vagueness,your share of trip,Teacher,Customer updated address and phone number; supporting documents verified.,6450.0,0,2
+8,occupation_risk,boost reload,Software Developer,Customer updated address and phone number; supporting documents verified.,13310.0,low,medium
+10,occupation_risk,cukai pintu,Retail Shop Owner,Business registered with SSM; turnover broadly consistent with bank statements provided.,17750.0,medium,high
+11,occupation_risk,payroll,Nurse,Recent increase in activity explained by side business; monitoring as routine.,6130.0,low,medium
+12,occupation_risk,payment,Sales Executive,Funds received are moved out quickly; customer said it is 'for a friend's business'.,4880.0,low,high
+15,occupation_risk,salary,Clerk,Frequent cash deposits not consistent with stated occupation; follow-up recommended.,3630.0,low,high
+30,occupation_risk,car loan,Sales Executive,Funds received are moved out quickly; customer said it is 'for a friend's business'.,4880.0,low,high
+36,occupation_risk,birthday gift,Graphic Designer,Joint relationship with spouse; usage mostly household expenses.,4390.0,medium,low
+25,kyc_risk_tone,supply payment,Contractor,Overseas transfers to unfamiliar counterparties; customer described them as 'investment'.,19800.0,cautious,concerning
+15,customer_segment,salary,Clerk,Frequent cash deposits not consistent with stated occupation; follow-up recommended.,3630.0,retail,unknown
+25,customer_segment,supply payment,Contractor,Overseas transfers to unfamiliar counterparties; customer described them as 'investment'.,19800.0,retail,unknown
+31,customer_segment,for boss,Police Officer,Customer verified in branch with MyKad and payslip. No adverse findings.,,retail,unknown
+50,customer_segment,charity donation,Medical Specialist,Customer verified in branch with MyKad and payslip. No adverse findings.,77890.0,retail,high_net_worth

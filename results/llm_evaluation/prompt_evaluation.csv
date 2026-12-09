@@ -1,0 +1,21 @@
+sample_id,memo_normalised,occupation,kyc_note,declared_monthly_income,expected_memo_category,expected_memo_vagueness,expected_occupation_risk,expected_kyc_risk_tone,expected_customer_segment,memo_category,memo_vagueness,occupation_risk,kyc_risk_tone,customer_segment
+1,charity donation,Property Investor,Periodic review completed. No change in risk profile.,43820.0,gift_donation,0,medium,neutral,retail,gift_donation,0,medium,neutral,sme_business
+2,cod,Part-time Worker,Customer verified in branch with MyKad and payslip. No adverse findings.,1530.0,business_trade,0,medium,neutral,retail,cash_ewallet,0,medium,neutral,retail
+3,help friend,Nurse,Recent increase in activity explained by side business; monitoring as routine.,6130.0,vague_unclear,2,low,neutral,retail,vague_unclear,1,low,neutral,retail
+4,makan,Lecturer,Joint relationship with spouse; usage mostly household expenses.,7690.0,personal_spending,0,low,neutral,retail,personal_spending,0,low,neutral,retail
+5,angpau,Student,Student account opened with university offer letter; parents provide monthly support.,120.0,gift_donation,0,low,neutral,student,gift_donation,0,low,neutral,student
+6,upwork payment,Teacher,Customer updated address and phone number; supporting documents verified.,6450.0,salary_income,0,low,neutral,retail,salary_income,0,low,neutral,retail
+7,kids school fee,Property Investor,Account opened recently; several third parties seen depositing into this account.,116790.0,education,0,medium,cautious,retail,education,0,high,concerning,high_net_worth
+8,dividend,Company Director,Customer verified in branch with MyKad and payslip. No adverse findings.,102420.0,investment_wealth,0,medium,neutral,sme_business,investment_wealth,0,medium,neutral,sme_business
+9,rental income,Company Director,High-net-worth client managed by relationship manager; wealth source documented (business sale).,62640.0,investment_wealth,0,medium,neutral,high_net_worth,investment_wealth,0,high,neutral,high_net_worth
+10,-,Doctor,"Long-standing customer, salary credited monthly, profile consistent with declared occupation.",11440.0,vague_unclear,2,low,neutral,retail,vague_unclear,2,low,neutral,retail
+11,foreign rental income,Company Director,High-net-worth client managed by relationship manager; wealth source documented (business sale).,60830.0,investment_wealth,0,medium,neutral,high_net_worth,investment_wealth,0,high,neutral,high_net_worth
+12,lawyer fee,Bank Officer,"Customer is a regular walk-in, friendly and cooperative during periodic review.",7170.0,investment_wealth,0,low,neutral,retail,investment_wealth,2,low,neutral,retail
+13,payment,Part-time Worker,Customer verified in branch with MyKad and payslip. No adverse findings.,1530.0,vague_unclear,2,medium,neutral,retail,vague_unclear,2,medium,neutral,retail
+14,insurance claim,Bank Officer,Customer updated address and phone number; supporting documents verified.,4180.0,refund_reimbursement,0,low,neutral,retail,refund_reimbursement,2,low,neutral,retail
+15,duit dari mak,Student,Student account opened with university offer letter; parents provide monthly support.,830.0,family_support,0,low,neutral,student,family_support,0,low,neutral,student
+16,pocket money,Student,Student account opened with university offer letter; parents provide monthly support.,100.0,family_support,0,low,neutral,student,family_support,0,low,neutral,student
+17,student accommodation,Company Director,Customer occasionally deposits large cash amounts from business takings; explained and documented.,64060.0,education,0,medium,neutral,sme_business,other,2,high,neutral,sme_business
+18,commission,Retiree,"Retired customer, pension and dividends credited. Simple usage pattern.",1580.0,vague_unclear,1,low,neutral,retiree_homemaker,vague_unclear,1,low,neutral,retiree_homemaker
+19,house repair kampung,Civil Servant,Documents complete. Employment letter on file. Activity in line with income.,6530.0,personal_spending,0,low,neutral,retail,personal_spending,2,low,neutral,retail
+20,payroll,Lecturer,"Customer is a regular walk-in, friendly and cooperative during periodic review.",9600.0,salary_income,0,low,neutral,retail,salary_income,0,low,neutral,retail
