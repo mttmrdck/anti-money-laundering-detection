@@ -9,6 +9,7 @@ imbalanced-learn
 transformers
 torch
 jupyter
+openpyxl
 python-dotenv
 faker
 ollama
