@@ -24,7 +24,7 @@ A synthetic dataset of **5,000 transactions** across **812 accounts** (January t
 | `data/WIE3007_AML_Dataset.xlsx` | Excel copy of the dataset for browsing |
 | `src/generate_data.py` | Generator script; run `python src/generate_data.py` from the repo root to rebuild `data/raw/` |
 
-Column definitions, planted patterns and noise levels are in the [data card](docs/WIE3007_AML_Dataset_DataCard.pdf).
+Column definitions, expected ranges, planted patterns and modelling rules are in [data_schema.md](data_schema.md), the single source of truth for the dataset. The [data card](docs/WIE3007_AML_Dataset_DataCard.pdf) is a summary of the dataset; where the two differ, `data_schema.md` wins.
 
 > **Warning:** `typology_key.csv` is the answer key. Never use it, or the `typology` column, as a model feature. Use it only for analysis after modelling, such as checking which typologies a model misses.
 
