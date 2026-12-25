@@ -15,6 +15,8 @@ template pools, then sampled and combined here with deliberate noise:
 
 Usage:  python generate_data.py  -> data/raw/raw_transactions.csv + data/raw/typology_key.csv
 """
+import zlib
+
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -280,7 +282,7 @@ def normal_txn(a, hi=END):
     # retail
     if r < 0.17:
         add(a, ts.replace(day=min(ts.day, 28)), inc * rng.uniform(0.95, 1.0), "transfer_in", "online_banking",
-            memo_txt=memo("salary_in", ts), cp=f"EMP{hash(a['account_id']) % 9000 + 1000}")
+            memo_txt=memo("salary_in", ts), cp=f"EMP{zlib.crc32(a['account_id'].encode()) % 9000 + 1000}")
     elif r < 0.25:
         add(a, ts, logn(200, 0.9), "transfer_in", rng.choice(DIGITAL), memo_txt=memo("refund_in", ts))
     elif r < 0.55:
