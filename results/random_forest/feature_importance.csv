@@ -1,0 +1,85 @@
+Feature,Importance,Feature Group
+amount_myr,0.11877956199462338,Non-LLM
+kyc_risk_tone,0.10160296716633781,LLM-derived
+account_age_days,0.08315357561609185,Non-LLM
+declared_monthly_income,0.07220195192790292,Non-LLM
+customer_segment_unknown,0.05622438538728867,LLM-derived
+dest_country_risk,0.05098536585938728,Non-LLM
+avg_amount_30d,0.04927833946455748,Non-LLM
+unique_recipients_7d,0.04656941357241094,Non-LLM
+occupation_Unemployed,0.03882461104783571,Non-LLM
+txn_count_24h,0.038514243947982196,Non-LLM
+amount_to_avg_ratio,0.03203149987023743,Non-LLM
+occupation_Factory Operator,0.0293383064996313,Non-LLM
+memo_category_vague_unclear,0.020547978025584755,LLM-derived
+txn_type_cash_deposit,0.0190720438233812,Non-LLM
+occupation_risk,0.015913827318149294,LLM-derived
+customer_segment_sme_business,0.01303495921121861,LLM-derived
+memo_vagueness,0.011892032482295787,LLM-derived
+occupation_Part-time Worker,0.011049267910760883,Non-LLM
+near_threshold,0.010543216917678457,Non-LLM
+customer_segment_retail,0.010201221189085957,LLM-derived
+channel_branch,0.009446517909893296,Non-LLM
+in_out_24h,0.008730580651811004,Non-LLM
+occupation_Police Officer,0.008257451734318317,Non-LLM
+txn_type_wire_out,0.007965149939363703,Non-LLM
+channel_mobile_app,0.007552203247977121,Non-LLM
+customer_segment_student,0.007205457824796585,LLM-derived
+occupation_Money Changer,0.006432998070757696,Non-LLM
+memo_category_crypto_virtual_asset,0.006215681841227632,LLM-derived
+is_cross_border,0.006181521851497961,Non-LLM
+txn_type_transfer_in,0.006165486069035748,Non-LLM
+channel_online_banking,0.006123714507833655,Non-LLM
+occupation_Clerk,0.005789322994526898,Non-LLM
+channel_CDM,0.005605033804002874,Non-LLM
+occupation_Student,0.005368023741410698,Non-LLM
+memo_category_refund_reimbursement,0.004694890425059164,LLM-derived
+occupation_Hardware Shop Owner,0.0040513889331632,Non-LLM
+occupation_Pharmacist,0.003974508078490093,Non-LLM
+occupation_Online Seller,0.0038038356251136928,Non-LLM
+memo_category_cash_ewallet,0.003643067001204435,LLM-derived
+txn_type_transfer_out,0.0033320640452796633,Non-LLM
+no_history_30d,0.0032959873780286624,Non-LLM
+txn_type_bill_payment,0.002826262925779967,Non-LLM
+occupation_Retail Shop Owner,0.00267267660511418,Non-LLM
+memo_category_personal_spending,0.0025647794701738223,LLM-derived
+occupation_Unknown,0.002314221628601761,Non-LLM
+memo_category_business_trade,0.002132325795141051,LLM-derived
+memo_category_investment_wealth,0.002099974412357528,LLM-derived
+occupation_Jewellery Shop Owner,0.002052380429685699,Non-LLM
+memo_category_salary_income,0.001825342331198595,LLM-derived
+occupation_Doctor,0.0018015388577019167,Non-LLM
+occupation_Sales Executive,0.0016822810909093982,Non-LLM
+memo_category_bills_utilities,0.001626647437439972,LLM-derived
+channel_ATM,0.0016105397584304697,Non-LLM
+occupation_Lecturer,0.0016091027622057007,Non-LLM
+occupation_Car Dealer,0.001501312773787343,Non-LLM
+memo_category_loan_repayment,0.0013493247600607147,LLM-derived
+occupation_Medical Specialist,0.0013453323949691096,Non-LLM
+occupation_Bank Officer,0.0013424999146348976,Non-LLM
+memo_category_blank,0.0012303737625265461,LLM-derived
+txn_type_wire_in,0.001146708351332004,Non-LLM
+occupation_Technician,0.0010561405082985976,Non-LLM
+customer_segment_high_net_worth,0.0010442676730948687,LLM-derived
+customer_segment_retiree_homemaker,0.0009725667468602353,LLM-derived
+txn_type_cash_withdrawal,0.0009497151501982365,Non-LLM
+txn_type_e_wallet_topup,0.0008729900320443056,Non-LLM
+occupation_Contractor,0.0008706209598712106,Non-LLM
+occupation_Trader (Import/Export),0.0008547579129703816,Non-LLM
+memo_category_education,0.0006588483369565814,LLM-derived
+occupation_Retiree,0.0006032954756092676,Non-LLM
+occupation_Property Investor,0.0005935971808337814,Non-LLM
+occupation_Restaurant Owner,0.000492660947310937,Non-LLM
+memo_category_gift_donation,0.0004328823171864596,LLM-derived
+occupation_Accountant,0.0004062713541349871,Non-LLM
+occupation_Company Director,0.00037701710509922544,Non-LLM
+occupation_Homemaker,0.0003329312102887776,Non-LLM
+occupation_Software Developer,0.00029121486923808985,Non-LLM
+occupation_Nurse,0.0002483381910832559,Non-LLM
+occupation_Driver (e-hailing),0.00020434760346334783,Non-LLM
+occupation_Civil Servant,0.000147769348887117,Non-LLM
+occupation_Engineer,0.00012421250181129644,Non-LLM
+memo_category_family_support,7.85806670318896e-05,LLM-derived
+occupation_Teacher,4.6016001385128944e-05,Non-LLM
+occupation_Graphic Designer,8.888610022861005e-06,Non-LLM
+memo_category_other,4.788927034479197e-06,LLM-derived
