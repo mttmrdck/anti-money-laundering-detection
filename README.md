@@ -30,6 +30,7 @@ Column definitions, expected ranges, planted patterns and modelling rules are in
 
 ## Folder structure
 
+```text
 .
 ├── data/
 │   ├── raw/                # Simulated dataset
@@ -41,6 +42,7 @@ Column definitions, expected ranges, planted patterns and modelling rules are in
 │       └── test_scaled.csv
 ├── docs/
 │   ├── WIE3007_AML_Dataset_DataCard.pdf
+│   ├── WIE3007_Task_Plan_AML.pdf
 │   ├── llm_feature_engineering.md
 │   └── random_forest.md
 ├── notebooks/
@@ -57,6 +59,8 @@ Column definitions, expected ranges, planted patterns and modelling rules are in
 ├── prompts/
 │   ├── 01_dataset_generation.md
 │   ├── 02_llm_feature_extraction.md
+│   ├── 03_eda.md
+│   ├── 04_preprocessing.md
 │   └── 05_random_forest.md
 ├── results/
 │   ├── llm_evaluation/
@@ -69,6 +73,7 @@ Column definitions, expected ranges, planted patterns and modelling rules are in
 ├── CONTRIBUTING.md         # Team git workflow
 ├── requirements.txt
 └── .env.example            # Template for API keys
+```
 
 ## Setup
 
